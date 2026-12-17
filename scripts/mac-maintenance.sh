@@ -20,13 +20,38 @@ No sudo, automatic NVM runtime upgrades, npx-cache deletion, legacy-node
 deletion, project builds, deployments, authentication or MCP config changes.
 HELP
 }
+
+REQUESTED_MODE=""
+
 for arg in "$@"; do
   case "$arg" in
-    --check) MODE=check ;;
-    --maintain) MODE=maintain ;;
-    --mcp) MCP=1 ;;
-    -h|--help) usage; exit 0 ;;
-    *) printf 'Unknown option: %s\n' "$arg" >&2; usage >&2; exit 2 ;;
+    --check|--maintain)
+      requested="${arg#--}"
+
+      if [ -n "$REQUESTED_MODE" ] &&
+         [ "$REQUESTED_MODE" != "$requested" ]; then
+        printf 'Error: --check and --maintain cannot be used together.\n' >&2
+        exit 2
+      fi
+
+      REQUESTED_MODE="$requested"
+      MODE="$requested"
+      ;;
+
+    --mcp)
+      MCP=1
+      ;;
+
+    -h|--help)
+      usage
+      exit 0
+      ;;
+
+    *)
+      printf 'Unknown option: %s\n' "$arg" >&2
+      usage >&2
+      exit 2
+      ;;
   esac
 done
 if [ "$(uname -s)" != Darwin ]; then
