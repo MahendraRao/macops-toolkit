@@ -1,0 +1,53 @@
+name: MacOps CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: macOS CLI Validation
+    runs-on: macos-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Display environment
+        run: |
+          sw_vers
+          uname -m
+          /bin/bash --version
+
+      - name: Install testing dependencies
+        run: |
+          brew install shellcheck bats-core
+
+      - name: Verify testing dependencies
+        run: |
+          shellcheck --version
+          bats --version
+
+      - name: Validate Bash syntax
+        run: |
+          /bin/bash -n scripts/mac-maintenance.sh
+
+      - name: Run ShellCheck
+        run: |
+          shellcheck -s bash scripts/mac-maintenance.sh
+
+      - name: Run automated tests
+        run: |
+          bats tests/

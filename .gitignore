@@ -1,0 +1,48 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Maintenance logs
+*.log
+logs/
+maintenance-20*
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+credentials.json
+secrets.json
+
+# Local configuration
+config/local.*
+config/*.local.json
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Reports
+reports/
+output/
+coverage/
+
+# Swift and Xcode
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Editors
+.idea/
+.vscode/
+
+# Dependencies
+node_modules/
